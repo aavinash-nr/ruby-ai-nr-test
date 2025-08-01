@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  ruby-ai-check
+
+  Sample SAM Template for ruby-ai-check
+
+# More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
+Globals:
+  Function:
+    Timeout: 3
+    MemorySize: 512
+
+Resources:
+  HelloWorldFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      CodeUri: hello_world/
+      Handler: app.lambda_handler
+      Runtime: ruby3.3
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          NEW_RELIC_ACCOUNT_ID: YourNewRelicAccountId
+          NEW_RELIC_EXTENSION_LOG_LEVEL: DEBUG
+          NEW_RELIC_EXTENSION_SEND_EXTENSION_LOGS: true
+          NEW_RELIC_EXTENSION_SEND_FUNCTION_LOGS: true
+          NEW_RELIC_LAMBDA_HANDLER: app.handler
+          NEW_RELIC_LICENSE_KEY: YourNewRelicLicenseKey
+          NEW_RELIC_LOG_ENDPOINT: https://staging-log-api.newrelic.com/log/v1
+          NEW_RELIC_TELEMETRY_ENDPOINT: https://staging-cloud-collector.newrelic.com/aws/lambda/v1
+          NEW_RELIC_AI_MONITORING_ENABLED: true
+          NEW_RELIC_INSTRUMENTATION_RUBY_OPENAI: auto
+          NEW_RELIC_SPAN_EVENTS_MAX_SAMPLES_STORED: 10000
+          NEW_RELIC_CUSTOM_INSIGHTS_EVENTS_MAX_SAMPLES_STORED: 100000
+
+Outputs:
+  # ServerlessRestApi is an implicisamt API created out of Events key under Serverless::Function
+  # Find out more about other implicit resources you can reference within SAM
+  # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
+
+  HelloWorldFunction:
+    Description: "Hello World Lambda Function ARN"
+    Value: !GetAtt HelloWorldFunction.Arn
+  HelloWorldFunctionIamRole:
+    Description: "Implicit IAM Role created for Hello World function"
+    Value: !GetAtt HelloWorldFunctionRole.Arn
